@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Калькулятор FPS для сборки ПК — скоро</title>
-  <meta name="description" content="Собери ПК и узнай, сколько FPS будет в Dota 2, CS2 и других играх. Бесплатно, без регистрации." />
+  <title>Ранний доступ — калькулятор FPS</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -12,32 +11,60 @@
       background: #0f1115;
       color: #e6e8ee;
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       padding: 24px;
+      display: flex;
+      justify-content: center;
     }
+    .wrap { max-width: 760px; width: 100%; }
     .card {
-      max-width: 640px;
-      width: 100%;
       background: #171a21;
       border: 1px solid #262b36;
       border-radius: 20px;
-      padding: 40px 32px;
-      text-align: center;
+      padding: 28px;
+      margin-bottom: 18px;
     }
-    h1 {
-      font-size: 28px;
-      line-height: 1.25;
-      margin-bottom: 16px;
-    }
+    h1 { font-size: 26px; margin-bottom: 10px; }
     h1 span { color: #6ea8fe; }
-    p {
-      color: #9aa3b2;
-      font-size: 16px;
-      line-height: 1.55;
-      margin-bottom: 24px;
+    p.sub { color: #9aa3b2; font-size: 15px; line-height: 1.5; margin-bottom: 20px; }
+    label { display: block; font-size: 14px; color: #c7cdd8; margin: 12px 0 6px; }
+    select, input[type="text"], textarea {
+      width: 100%;
+      background: #0f1115;
+      color: #e6e8ee;
+      border: 1px solid #2c3340;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 15px;
     }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 600px) { .row { grid-template-columns: 1fr; } }
+    .result {
+      margin-top: 18px;
+      background: #10141c;
+      border: 1px solid #263247;
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .fps { font-size: 32px; font-weight: 700; color: #4ade80; margin: 6px 0; }
+    .warn { color: #fbbf24; font-size: 14px; margin-top: 8px; }
+    .ok { color: #4ade80; font-size: 14px; margin-top: 8px; }
+    .cta {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      background: #6ea8fe;
+      color: #0f1115;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+      margin-top: 18px;
+    }
+    .cta:hover { background: #8bb8ff; }
+    .note { color: #6b7280; font-size: 13px; margin-top: 12px; line-height: 1.45; }
     .badge {
       display: inline-block;
       background: #1f2a3d;
@@ -45,65 +72,139 @@
       font-size: 13px;
       padding: 6px 12px;
       border-radius: 999px;
-      margin-bottom: 20px;
-    }
-    .features {
-      text-align: left;
-      margin: 24px 0;
-      display: grid;
-      gap: 10px;
-      padding: 0;
-    }
-    .features li {
-      list-style: none;
-      color: #c7cdd8;
-      font-size: 15px;
-      padding-left: 26px;
-      position: relative;
-    }
-    .features li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      color: #4ade80;
-      font-weight: 700;
-    }
-    .cta {
-      display: inline-block;
-      background: #6ea8fe;
-      color: #0f1115;
-      font-weight: 700;
-      text-decoration: none;
-      padding: 14px 28px;
-      border-radius: 12px;
-      font-size: 16px;
-      margin-top: 8px;
-    }
-    .cta:hover { background: #8bb8ff; }
-    .note {
-      margin-top: 20px;
-      font-size: 13px;
-      color: #6b7280;
+      margin-bottom: 14px;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="badge">Ранний доступ · бесплатно</div>
-    <h1>Собери ПК и узнай <span>сколько FPS</span> будет в твоих играх</h1>
-    <p>
-      Выбираешь процессор и видеокарту — получаешь оценку FPS в Dota 2, CS2,
-      World of Tanks и других популярных играх. Без регистрации.
-    </p>
-    <ul class="features">
-      <li>Проверка совместимости комплектующих</li>
-      <li>Оценка FPS при 1080p и 1440p</li>
-      <li>Ссылки на покупку в DNS, Ozon, Citilink</li>
-    </ul>
-    <a class="cta" href="https://forms.yandex.ru/u/6b2eebf9b9e5cac9051f78fd" target="_blank" rel="noopener">
-      Хочу ранний доступ →
-    </a>
-    <p class="note">Мы запустимся через 2–3 недели. Оставь контакт — напишем, когда будет готово.</p>
+  <div class="wrap">
+    <div class="card">
+      <div class="badge">Ранний доступ · бесплатно</div>
+      <h1>Калькулятор <span>FPS</span> и совместимости ПК</h1>
+      <p class="sub">Выбери комплектующие или загрузи свой список — сайт сам проверит совместимость, посчитает примерный FPS и подготовит заявку.</p>
+
+      <div class="row">
+        <div>
+          <label for="cpu">Процессор (CPU)</label>
+          <select id="cpu"></select>
+        </div>
+        <div>
+          <label for="gpu">Видеокарта (GPU)</label>
+          <select id="gpu"></select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="game">Игра</label>
+          <select id="game">
+            <option value="dota">Dota 2</option>
+            <option value="cs2">CS2</option>
+            <option value="wot">World of Tanks</option>
+          </select>
+        </div>
+        <div>
+          <label for="res">Разрешение</label>
+          <select id="res">
+            <option value="1080">1080p (Full HD)</option>
+            <option value="1440">1440p (2K)</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="file">Или загрузи свой список комплектующих (.txt)</label>
+      <input type="file" id="file" accept=".txt" />
+
+      <label for="custom">Комментарий / ваши детали</label>
+      <textarea id="custom" rows="2" placeholder="Например: есть БП на 600 Вт, хочу RTX 4060..."></textarea>
+
+      <div class="result" id="result"></div>
+
+      <button class="cta" id="sendBtn">Отправить сборку на ранний доступ →</button>
+      <p class="note">Нажимая кнопку, вы копируете текст сборки и переходите к форме. Вставьте сборку в поле «Что хочешь собрать» и оставьте контакт — мы получим уведомление.</p>
+    </div>
   </div>
+
+  <script>
+    const cpus = [
+      { name: "Intel i3-12100F", score: 80, tdp: 60, socket: "LGA1700" },
+      { name: "AMD Ryzen 5 5600", score: 100, tdp: 65, socket: "AM4" },
+      { name: "Intel i5-12400F", score: 105, tdp: 65, socket: "LGA1700" },
+      { name: "AMD Ryzen 7 5700X", score: 115, tdp: 65, socket: "AM4" },
+      { name: "AMD Ryzen 5 7500F", score: 120, tdp: 65, socket: "AM5" }
+    ];
+
+    const gpus = [
+      { name: "AMD RX 6600 8GB", tdp: 132, cpuNeed: 85, fps: { dota: 150, cs2: 175, wot: 130 } },
+      { name: "NVIDIA RTX 3060 12GB", tdp: 170, cpuNeed: 95, fps: { dota: 160, cs2: 190, wot: 140 } },
+      { name: "AMD RX 7600 8GB", tdp: 165, cpuNeed: 100, fps: { dota: 175, cs2: 205, wot: 150 } },
+      { name: "NVIDIA RTX 4060 8GB", tdp: 115, cpuNeed: 100, fps: { dota: 180, cs2: 220, wot: 155 } },
+      { name: "NVIDIA RTX 4070 12GB", tdp: 200, cpuNeed: 110, fps: { dota: 240, cs2: 300, wot: 210 } }
+    ];
+
+    const cpuSel = document.getElementById("cpu");
+    const gpuSel = document.getElementById("gpu");
+    const gameSel = document.getElementById("game");
+    const resSel = document.getElementById("res");
+    const result = document.getElementById("result");
+    const fileInput = document.getElementById("file");
+    const custom = document.getElementById("custom");
+
+    cpus.forEach((c, i) => cpuSel.add(new Option(c.name, i)));
+    gpus.forEach((g, i) => gpuSel.add(new Option(g.name, i)));
+
+    function calc() {
+      const cpu = cpus[cpuSel.value];
+      const gpu = gpus[gpuSel.value];
+      const game = gameSel.value;
+      const resFactor = resSel.value === "1440" ? 0.72 : 1.0;
+
+      let fps = gpu.fps[game] * resFactor;
+      const bottleneck = cpu.score < gpu.cpuNeed;
+      if (bottleneck) {
+        fps *= 0.75 + 0.25 * (cpu.score / gpu.cpuNeed);
+      }
+      fps = Math.round(fps);
+
+      const psu = Math.ceil((cpu.tdp + gpu.tdp + 100) / 50) * 50;
+
+      result.innerHTML = `
+        <div>Оценка производительности:</div>
+        <div class="fps">≈ ${fps} FPS</div>
+        <div>Рекомендуемый блок питания (PSU): <b>${psu} Вт</b></div>
+        <div class="${bottleneck ? 'warn' : 'ok'}">
+          ${bottleneck ? 'Внимание: процессор может ограничивать видеокарту (bottleneck).' : 'Совместимость по балансу CPU/GPU: хорошая.'}
+        </div>
+      `;
+
+      return `Сборка: ${cpu.name} + ${gpu.name}; Игра: ${gameSel.options[gameSel.selectedIndex].text}; Разрешение: ${resSel.options[resSel.selectedIndex].text}; Оценка: ~${fps} FPS; БП: ${psu} Вт. Комментарий: ${custom.value || 'нет'}`;
+    }
+
+    [cpuSel, gpuSel, gameSel, resSel].forEach(el => el.addEventListener("change", calc));
+
+    fileInput.addEventListener("change", (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        custom.value = (custom.value ? custom.value + "\n" : "") + "Загружен список: " + reader.result.slice(0, 300);
+        calc();
+      };
+      reader.readAsText(f);
+    });
+
+    document.getElementById("sendBtn").addEventListener("click", async () => {
+      const text = calc();
+      try {
+        await navigator.clipboard.writeText(text);
+        alert("Текст сборки скопирован! Сейчас откроется форма — вставьте его в поле комментария.");
+      } catch (err) {
+        alert("Скопируйте вручную текст сборки:\n\n" + text);
+      }
+      window.open("https://forms.yandex.ru/u/6b2eebf9b9e5cac9051f78fd", "_blank");
+    });
+
+    calc();
+  </script>
 </body>
 </html>
