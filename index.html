@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PCBuildLab — Калькулятор FPS и подбор ПК</title>
+  <title>PCBuildLab — Калькулятор FPS и Премиум-разбор ПК</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -11,7 +11,7 @@
     :root {
       --bg: #07090e;
       --bg-elev: #0e121a;
-      --card: rgba(18, 22, 33, 0.78);
+      --card: rgba(18, 22, 33, 0.82);
       --card-solid: #121621;
       --border: rgba(255, 255, 255, 0.08);
       --border-hover: rgba(110, 168, 254, 0.45);
@@ -26,10 +26,8 @@
       --amber-soft: rgba(245, 158, 11, 0.14);
       --radius: 18px;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
@@ -41,591 +39,169 @@
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
     }
-
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 20px 80px;
-    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px 80px; }
 
     /* TOPBAR */
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 20px 0 28px;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 800;
-      font-size: 19px;
-      letter-spacing: -0.02em;
-    }
-    .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: grid;
-      place-items: center;
-      box-shadow: 0 8px 24px rgba(79, 140, 255, 0.35);
-      font-size: 18px;
-    }
-    .brand small {
-      display: block;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-    .top-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #b7d0ff;
-      background: var(--accent-soft);
-      border: 1px solid rgba(79, 140, 255, 0.28);
-      padding: 8px 14px;
-      border-radius: 999px;
-    }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 10px var(--green);
-    }
+    .topbar { display: flex; align-items: center; justify-content: space-between; padding: 20px 0 28px; gap: 16px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 19px; letter-spacing: -0.02em; }
+    .brand-icon { width: 38px; height: 38px; border-radius: 11px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: grid; place-items: center; box-shadow: 0 8px 24px rgba(79, 140, 255, 0.35); font-size: 18px; }
+    .brand small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .top-badge { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #b7d0ff; background: var(--accent-soft); border: 1px solid rgba(79, 140, 255, 0.28); padding: 8px 14px; border-radius: 999px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
 
-    /* HERO + TABS */
-    .hero {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 24px;
-      margin-bottom: 26px;
-      flex-wrap: wrap;
-    }
-    .hero h1 {
-      font-size: clamp(28px, 4vw, 42px);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.12;
-      margin-bottom: 10px;
-    }
-    .hero h1 span {
-      background: linear-gradient(90deg, #6ea8fe, #a78bfa);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero p {
-      color: var(--muted);
-      font-size: 15.5px;
-      max-width: 560px;
-    }
+    /* HERO */
+    .hero { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 26px; flex-wrap: wrap; }
+    .hero h1 { font-size: clamp(28px, 4vw, 42px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; margin-bottom: 10px; }
+    .hero h1 span { background: linear-gradient(90deg, #6ea8fe, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: var(--muted); font-size: 15.5px; max-width: 560px; }
 
-    .tabs {
-      display: inline-flex;
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      padding: 5px;
-      border-radius: 14px;
-      gap: 4px;
-      margin-bottom: 26px;
-      flex-wrap: wrap;
-    }
-    .tab-btn {
-      background: transparent;
-      color: var(--muted);
-      border: none;
-      padding: 11px 18px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.18s ease;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    /* TABS */
+    .tabs { display: inline-flex; background: var(--bg-elev); border: 1px solid var(--border); padding: 5px; border-radius: 14px; gap: 4px; margin-bottom: 26px; flex-wrap: wrap; }
+    .tab-btn { background: transparent; color: var(--muted); border: none; padding: 11px 18px; border-radius: 10px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.18s ease; display: flex; align-items: center; gap: 8px; }
     .tab-btn:hover { color: var(--text); }
-    .tab-btn.active {
-      background: linear-gradient(135deg, var(--accent), #3b76e8);
-      color: #fff;
-      box-shadow: 0 6px 18px rgba(79, 140, 255, 0.32);
-    }
+    .tab-btn.active { background: linear-gradient(135deg, var(--accent), #3b76e8); color: #fff; box-shadow: 0 6px 18px rgba(79, 140, 255, 0.32); }
 
-    /* SECTIONS & GRID */
     .section { display: none; animation: fadeIn 0.22s ease; }
     .section.active { display: block; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-    .workspace {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 20px;
-      align-items: start;
-    }
-    @media (max-width: 900px) {
-      .workspace { grid-template-columns: 1fr; }
-    }
+    .workspace { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: start; }
+    @media (max-width: 900px) { .workspace { grid-template-columns: 1fr; } }
 
-    .panel {
-      background: var(--card);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-    }
-    .panel-title {
-      font-size: 17px;
-      font-weight: 700;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .panel-sub {
-      color: var(--muted);
-      font-size: 13.5px;
-      margin-bottom: 18px;
-    }
+    .panel { background: var(--card); backdrop-filter: blur(14px); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); }
+    .panel-title { font-size: 17px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .panel-sub { color: var(--muted); font-size: 13.5px; margin-bottom: 18px; }
 
-    /* CONTROLS */
     .field { margin-bottom: 18px; }
     .field:last-child { margin-bottom: 0; }
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      color: #c5cedf;
-      margin-bottom: 8px;
-    }
+    label { display: block; font-size: 13px; font-weight: 600; color: #c5cedf; margin-bottom: 8px; }
+    .budget-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .budget-big { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
 
-    .budget-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-    .budget-big {
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #fff;
-    }
+    input[type="range"] { -webkit-appearance: none; width: 100%; height: 8px; border-radius: 999px; background: #202636; outline: none; cursor: pointer; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 4px solid var(--accent); box-shadow: 0 4px 14px rgba(79, 140, 255, 0.5); cursor: pointer; }
+    .presets { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .preset-chip { background: #171d2b; border: 1px solid var(--border); color: #c7d2e5; padding: 7px 12px; border-radius: 10px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+    .preset-chip:hover, .preset-chip.active { background: var(--accent-soft); border-color: var(--accent); color: #fff; }
 
-    .range-wrap { position: relative; }
-    input[type="range"] {
-      -webkit-appearance: none;
-      width: 100%;
-      height: 8px;
-      border-radius: 999px;
-      background: #202636;
-      outline: none;
-      cursor: pointer;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: #fff;
-      border: 4px solid var(--accent);
-      box-shadow: 0 4px 14px rgba(79, 140, 255, 0.5);
-      cursor: pointer;
-      transition: transform 0.15s;
-    }
-    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.08); }
+    select, input[type="text"], textarea { width: 100%; background: #0c1018; color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; font-family: inherit; font-size: 14.5px; outline: none; }
+    select:focus, input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(79, 140, 255, 0.18); }
 
-    .presets {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 14px;
-    }
-    .preset-chip {
-      background: #171d2b;
-      border: 1px solid var(--border);
-      color: #c7d2e5;
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .preset-chip:hover, .preset-chip.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    @media (max-width: 560px) { .row-2 { grid-template-columns: 1fr; } }
-
-    select, input[type="text"], input[type="number"], textarea {
-      width: 100%;
-      background: #0c1018;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-family: inherit;
-      font-size: 14.5px;
-      outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
-    }
-    select:focus, input:focus, textarea:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(79, 140, 255, 0.18);
-    }
-
-    .pill-group {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .pill {
-      background: #131824;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
+    .pill-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill { background: #131824; border: 1px solid var(--border); color: var(--muted); padding: 9px 14px; border-radius: 10px; font-family: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
     .pill:hover { color: var(--text); border-color: var(--border-hover); }
-    .pill.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: #fff;
-    }
+    .pill.active { background: var(--accent-soft); border-color: var(--accent); color: #fff; }
 
-    /* ALLOCATION BAR */
-    .alloc-bar {
-      height: 10px;
-      border-radius: 999px;
-      overflow: hidden;
-      display: flex;
-      background: #1a2030;
-      margin: 12px 0 8px;
-    }
+    .alloc-bar { height: 10px; border-radius: 999px; overflow: hidden; display: flex; background: #1a2030; margin: 12px 0 8px; }
     .alloc-gpu { background: linear-gradient(90deg, #3b82f6, #60a5fa); }
     .alloc-cpu { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
     .alloc-rest { background: #334155; }
-    .alloc-legend {
-      display: flex;
-      gap: 14px;
-      font-size: 12px;
-      color: var(--muted);
-      flex-wrap: wrap;
-    }
-    .alloc-legend i {
-      display: inline-block;
-      width: 9px;
-      height: 9px;
-      border-radius: 3px;
-      margin-right: 6px;
-    }
+    .alloc-legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+    .alloc-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 6px; }
 
-    /* RESULT PANEL */
-    .fps-hero {
-      background: linear-gradient(145deg, rgba(34, 197, 94, 0.11), rgba(79, 140, 255, 0.07));
-      border: 1px solid rgba(34, 197, 94, 0.25);
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 16px;
-    }
-    .fps-label {
-      font-size: 12.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #86efac;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-    .fps-value {
-      font-size: 46px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      color: #4ade80;
-      line-height: 1.05;
-    }
-    .fps-meta {
-      margin-top: 10px;
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      font-size: 13px;
-      color: #cbd5e1;
-    }
+    .fps-hero { background: linear-gradient(145deg, rgba(34, 197, 94, 0.11), rgba(79, 140, 255, 0.07)); border: 1px solid rgba(34, 197, 94, 0.25); border-radius: 16px; padding: 20px; margin-bottom: 16px; }
+    .fps-label { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.08em; color: #86efac; font-weight: 700; margin-bottom: 4px; }
+    .fps-value { font-size: 46px; font-weight: 800; letter-spacing: -0.03em; color: #4ade80; line-height: 1.05; }
+    .fps-meta { margin-top: 10px; display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: #cbd5e1; }
     .fps-meta b { color: #fff; }
 
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 7px 11px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
+    .status-badge { display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 700; margin-bottom: 14px; }
     .status-ok { background: var(--green-soft); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.3); }
     .status-warn { background: var(--amber-soft); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
 
     .parts-list { display: grid; gap: 8px; margin-top: 14px; }
-    .part-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: #101521;
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      padding: 11px 13px;
-      border-radius: 12px;
-      font-size: 13.5px;
-    }
+    .part-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #101521; border: 1px solid rgba(255, 255, 255, 0.05); padding: 11px 13px; border-radius: 12px; font-size: 13.5px; }
     .part-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .part-ico {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background: #1a2234;
-      display: grid;
-      place-items: center;
-      font-size: 14px;
-      flex-shrink: 0;
-    }
+    .part-ico { width: 30px; height: 30px; border-radius: 8px; background: #1a2234; display: grid; place-items: center; font-size: 14px; flex-shrink: 0; }
     .part-cat { font-size: 11px; color: var(--muted); display: block; }
-    .part-name { font-weight: 600; color: #eef2ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .part-name { font-weight: 600; color: #eef2ff; }
     .part-price { font-weight: 700; color: #93c5fd; white-space: nowrap; }
 
-    .total-box {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.12);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 15px;
-    }
+    .total-box { margin-top: 16px; padding-top: 14px; border-top: 1px dashed rgba(255, 255, 255, 0.12); display: flex; justify-content: space-between; align-items: center; font-size: 15px; }
     .total-box b { font-size: 20px; color: #fff; }
 
-    /* CTA */
-    .cta {
-      width: 100%;
-      margin-top: 18px;
-      background: linear-gradient(135deg, var(--accent), #6d5dfc);
-      color: #fff;
-      border: none;
-      border-radius: 14px;
-      padding: 15px 20px;
-      font-family: inherit;
-      font-size: 15.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.15s, box-shadow 0.15s;
-      box-shadow: 0 10px 28px rgba(79, 140, 255, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-    .cta:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 14px 34px rgba(79, 140, 255, 0.45);
-    }
-    .cta-note {
-      margin-top: 10px;
-      font-size: 12.5px;
-      color: var(--muted);
-      text-align: center;
-    }
+    .cta { width: 100%; margin-top: 18px; background: linear-gradient(135deg, var(--accent), #6d5dfc); color: #fff; border: none; border-radius: 14px; padding: 15px 20px; font-family: inherit; font-size: 15.5px; font-weight: 700; cursor: pointer; box-shadow: 0 10px 28px rgba(79, 140, 255, 0.35); display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .cta:hover { transform: translateY(-1px); box-shadow: 0 14px 34px rgba(79, 140, 255, 0.45); }
+    .cta-note { margin-top: 10px; font-size: 12.5px; color: var(--muted); text-align: center; }
 
-    /* PREMIUM CARDS */
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-      margin-top: 16px;
-    }
-    .price-card {
-      background: var(--card-solid);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-    .price-card:hover {
-      border-color: var(--border-hover);
-      transform: translateY(-3px);
-    }
-    .price-card.featured {
-      border-color: rgba(79, 140, 255, 0.55);
-      background: linear-gradient(180deg, rgba(79, 140, 255, 0.1), var(--card-solid) 40%);
-    }
-    .price-tag {
-      font-size: 30px;
-      font-weight: 800;
-      margin: 8px 0 14px;
-      color: #fff;
-    }
+    /* PREMIUM */
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 16px; }
+    .price-card { background: var(--card-solid); border: 1px solid var(--border); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; transition: 0.2s; }
+    .price-card:hover { border-color: var(--border-hover); transform: translateY(-3px); }
+    .price-card.featured { border-color: rgba(79, 140, 255, 0.55); background: linear-gradient(180deg, rgba(79, 140, 255, 0.1), var(--card-solid) 40%); }
+    .price-tag { font-size: 30px; font-weight: 800; margin: 8px 0 14px; color: #fff; }
     .price-tag small { font-size: 14px; font-weight: 500; color: var(--muted); }
-    .feat-list {
-      list-style: none;
-      display: grid;
-      gap: 9px;
-      margin-bottom: 20px;
-      font-size: 13.5px;
-      color: #cbd5e1;
-      flex: 1;
-    }
+    .feat-list { list-style: none; display: grid; gap: 9px; margin-bottom: 20px; font-size: 13.5px; color: #cbd5e1; flex: 1; }
     .feat-list li::before { content: "✓ "; color: var(--green); font-weight: 700; }
+    .btn-secondary { flex: 1; background: #1b2233; color: #dbe4f5; border: 1px solid var(--border); padding: 13px 16px; border-radius: 12px; font-family: inherit; font-weight: 600; font-size: 14px; cursor: pointer; }
+    .btn-primary { flex: 1.3; background: linear-gradient(135deg, var(--accent), #6d5dfc); color: #fff; border: none; padding: 13px 16px; border-radius: 12px; font-family: inherit; font-weight: 700; font-size: 14px; cursor: pointer; text-decoration: none; text-align: center; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 
-    /* MODAL */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(4, 6, 12, 0.78);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 100;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      max-width: 540px;
-      width: 100%;
-      background: #121724;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 20px;
-      padding: 26px;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
-      animation: fadeIn 0.2s ease;
-    }
-    .modal h3 { font-size: 20px; margin-bottom: 8px; }
-    .modal p { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
-    .copy-preview {
-      background: #0a0e16;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 13px;
-      color: #cbd5e1;
-      white-space: pre-wrap;
-      max-height: 150px;
-      overflow: auto;
-      margin-bottom: 16px;
-      font-family: monospace;
-    }
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .btn-secondary {
-      flex: 1;
-      background: #1b2233;
-      color: #dbe4f5;
-      border: 1px solid var(--border);
-      padding: 13px 16px;
-      border-radius: 12px;
-      font-family: inherit;
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-    }
-    .btn-primary {
-      flex: 1.3;
-      background: linear-gradient(135deg, var(--accent), #6d5dfc);
-      color: #fff;
-      border: none;
-      padding: 13px 16px;
-      border-radius: 12px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      text-decoration: none;
-      text-align: center;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+    /* REPORT */
+    .report-box { margin-top: 24px; background: #0d111a; border: 1px solid rgba(79,140,255,0.3); border-radius: 18px; padding: 24px; }
+    .report-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 18px; }
+    .report-header h3 { font-size: 22px; }
+    .report-meta { color: var(--muted); font-size: 13px; }
+    .report-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+    @media (max-width: 700px) { .report-grid { grid-template-columns: 1fr; } }
+    .report-card { background: #121826; border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .report-card h4 { font-size: 14px; color: #93c5fd; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .fps-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .fps-table th, .fps-table td { padding: 8px 6px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .fps-table th { color: var(--muted); font-weight: 600; }
+    .store-links { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .store-link { font-size: 11.5px; font-weight: 600; text-decoration: none; color: #dbeafe; background: #1b263b; border: 1px solid #2b3a55; padding: 4px 8px; border-radius: 7px; }
+    .store-link:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .code-row { display: flex; gap: 10px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+    .code-row input { max-width: 220px; }
+    .locked { filter: blur(4px); pointer-events: none; user-select: none; opacity: 0.6; }
+
+    /* PRINT */
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .topbar, .hero, .tabs, .pricing-grid, .code-row, .no-print, .panel:not(.report-panel) { display: none !important; }
+      .report-box { border: 1px solid #ccc !important; background: #fff !important; color: #000 !important; }
+      .report-card { background: #f8fafc !important; border: 1px solid #ddd !important; color: #000 !important; }
+      .store-link { color: #1d4ed8 !important; background: #eff6ff !important; }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- TOPBAR -->
     <header class="topbar">
       <div class="brand">
         <div class="brand-icon">⚡</div>
         <div>
           PCBuildLab
-          <small>Калькулятор FPS и совместимости</small>
+          <small>Калькулятор FPS и Премиум-разбор</small>
         </div>
       </div>
       <div class="top-badge"><span class="dot"></span> Ранний доступ · бесплатно</div>
     </header>
 
-    <!-- HERO -->
     <div class="hero">
       <div>
-        <h1>Собери идеальный ПК и узнай <span>точный FPS</span></h1>
-        <p>Автоподбор комплектующих под бюджет, проверка узких мест (Bottleneck / Бутылочное горлышко), расчёт блока питания и мгновенная оценка кадров в секунду.</p>
+        <h1>Собери ПК и получи <span>полный отчёт</span></h1>
+        <p>Бесплатный подбор по бюджету, проверка FPS (кадров в секунду) и платный Премиум-разбор (Premium Report) со ссылками на магазины и планом апгрейда.</p>
       </div>
     </div>
 
-    <!-- NAV TABS -->
     <nav class="tabs">
       <button class="tab-btn active" data-tab="budget">🎯 Подбор по бюджету</button>
       <button class="tab-btn" data-tab="fps">🎮 Проверить FPS</button>
       <button class="tab-btn" data-tab="pro">💎 Премиум-разбор</button>
     </nav>
 
-    <!-- SECTION 1: BUDGET -->
+    <!-- BUDGET -->
     <section class="section active" id="budget">
       <div class="workspace">
-        <!-- LEFT CONTROLS -->
         <div class="panel">
           <div class="panel-title">Параметры сборки</div>
-
           <div class="field">
             <div class="budget-head">
               <label style="margin:0">Бюджет на системный блок</label>
               <div class="budget-big" id="budgetVal">60 000 ₽</div>
             </div>
-            <div class="range-wrap">
-              <input type="range" id="budgetRange" min="35000" max="200000" step="5000" value="60000" />
-            </div>
+            <input type="range" id="budgetRange" min="35000" max="200000" step="5000" value="60000" />
             <div class="presets" id="presets">
               <button class="preset-chip" data-val="45000">45 000 ₽</button>
               <button class="preset-chip active" data-val="60000">60 000 ₽</button>
@@ -634,7 +210,6 @@
               <button class="preset-chip" data-val="160000">160 000 ₽</button>
             </div>
           </div>
-
           <div class="field">
             <label>Основная игра</label>
             <div class="pill-group" id="budgetGamePills">
@@ -643,7 +218,6 @@
               <button class="pill" data-game="wot">World of Tanks</button>
             </div>
           </div>
-
           <div class="field">
             <label>Разрешение монитора</label>
             <div class="pill-group" id="budgetResPills">
@@ -651,7 +225,6 @@
               <button class="pill" data-res="1440">1440p (2K)</button>
             </div>
           </div>
-
           <div class="field">
             <label>Распределение бюджета</label>
             <div class="alloc-bar">
@@ -667,51 +240,33 @@
           </div>
         </div>
 
-        <!-- RIGHT LIVE SUMMARY -->
         <div class="panel">
           <div class="panel-title">Готовая сборка</div>
           <div id="budgetStatus"></div>
-
           <div class="fps-hero">
-            <div class="fps-label">Ожидаемый FPS в игре</div>
+            <div class="fps-label">Ожидаемый FPS (кадров в секунду)</div>
             <div class="fps-value" id="budgetFps">≈ 180 FPS</div>
             <div class="fps-meta">
               <span>1% Low: <b id="budgetLow">~122 FPS</b></span>
-              <span>Блок питания: <b id="budgetPsu">600 Вт</b></span>
+              <span>Блок питания (PSU): <b id="budgetPsu">600 Вт</b></span>
             </div>
           </div>
-
           <div class="parts-list" id="budgetParts"></div>
-
-          <div class="total-box">
-            <span>Итого по сборке</span>
-            <b id="budgetTotal">60 000 ₽</b>
-          </div>
-
+          <div class="total-box"><span>Итого по сборке</span><b id="budgetTotal">60 000 ₽</b></div>
           <button class="cta" id="budgetContinue">Продолжить и оставить заявку →</button>
           <div class="cta-note">Спецификация скопируется, а форма откроется в новой вкладке</div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 2: MANUAL FPS -->
+    <!-- FPS -->
     <section class="section" id="fps">
       <div class="workspace">
-        <!-- LEFT CONTROLS -->
         <div class="panel">
           <div class="panel-title">Проверка комплектующих</div>
-          <p class="panel-sub">Выберите процессор и видеокарту вручную или загрузите список деталей.</p>
-
-          <div class="field">
-            <label for="cpu">Процессор (CPU)</label>
-            <select id="cpu"></select>
-          </div>
-
-          <div class="field">
-            <label for="gpu">Видеокарта (GPU)</label>
-            <select id="gpu"></select>
-          </div>
-
+          <p class="panel-sub">Выберите процессор (CPU) и видеокарту (GPU) или загрузите список деталей.</p>
+          <div class="field"><label for="cpu">Процессор (CPU)</label><select id="cpu"></select></div>
+          <div class="field"><label for="gpu">Видеокарта (GPU)</label><select id="gpu"></select></div>
           <div class="field">
             <label>Игра</label>
             <div class="pill-group" id="fpsGamePills">
@@ -720,7 +275,6 @@
               <button class="pill" data-game="wot">World of Tanks</button>
             </div>
           </div>
-
           <div class="field">
             <label>Разрешение</label>
             <div class="pill-group" id="fpsResPills">
@@ -728,23 +282,13 @@
               <button class="pill" data-res="1440">1440p (2K)</button>
             </div>
           </div>
-
-          <div class="field">
-            <label for="custom">Ваши детали / комментарий</label>
-            <textarea id="custom" rows="2" placeholder="Например: есть БП на 600 Вт, хочу RTX 4060..."></textarea>
-          </div>
-
-          <div class="field">
-            <label for="file">Загрузить список комплектующих (.txt)</label>
-            <input type="file" id="file" accept=".txt" style="padding:9px" />
-          </div>
+          <div class="field"><label for="custom">Ваши детали / комментарий</label><textarea id="custom" rows="2" placeholder="Например: есть БП на 600 Вт, хочу RTX 4060..."></textarea></div>
+          <div class="field"><label for="file">Загрузить список (.txt)</label><input type="file" id="file" accept=".txt" style="padding:9px" /></div>
         </div>
 
-        <!-- RIGHT LIVE SUMMARY -->
         <div class="panel">
           <div class="panel-title">Результат проверки</div>
           <div id="fpsStatus"></div>
-
           <div class="fps-hero">
             <div class="fps-label">Оценка производительности</div>
             <div class="fps-value" id="fpsValue">≈ 180 FPS</div>
@@ -753,29 +297,27 @@
               <span>Рекомендуемый БП: <b id="fpsPsu">600 Вт</b></span>
             </div>
           </div>
-
           <div class="parts-list" id="fpsParts"></div>
-
           <button class="cta" id="fpsContinue">Продолжить и оставить заявку →</button>
           <div class="cta-note">Скопирует результат и откроет форму для связи</div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 3: PREMIUM -->
+    <!-- PRO / PREMIUM -->
     <section class="section" id="pro">
       <div class="panel">
-        <div class="panel-title">Премиум-разбор и персональный подбор</div>
-        <p class="panel-sub">Базовые калькуляторы бесплатны навсегда. Если нужен глубокий аудит, подбор под монитор и мониторинг цен — выберите тариф.</p>
+        <div class="panel-title">Премиум-разбор (Premium Report)</div>
+        <p class="panel-sub">После оплаты вы получаете полный отчёт: совместимость, FPS-матрица, ссылки на покупку в DNS / Ozon / Citilink / Яндекс Маркете, план апгрейда и PDF (ПДФ).</p>
 
         <div class="pricing-grid">
           <div class="price-card">
-            <div class="status-badge status-ok" style="width:fit-content">Старт</div>
+            <div class="status-badge status-ok" style="width:fit-content">Бесплатно</div>
             <h3>Базовый калькулятор</h3>
             <div class="price-tag">0 ₽</div>
             <ul class="feat-list">
               <li>Подбор по бюджету</li>
-              <li>Оценка FPS в 3 играх</li>
+              <li>Оценка FPS (кадров в секунду)</li>
               <li>Проверка блока питания</li>
             </ul>
             <button class="btn-secondary" onclick="switchTab('budget')">Открыть калькулятор</button>
@@ -786,12 +328,13 @@
             <h3>Детальный аудит сборки</h3>
             <div class="price-tag">199 ₽ <small>разово</small></div>
             <ul class="feat-list">
-              <li>Проверка конкретных моделей платы и БП</li>
-              <li>Точный расчёт узких мест (Bottleneck)</li>
-              <li>Список лучших цен в DNS / Ozon / Citilink</li>
-              <li>PDF-отчёт со схемой апгрейда</li>
+              <li>Полный отчёт по совместимости</li>
+              <li>Таблица FPS по 3 играм и 2 разрешениям</li>
+              <li>Прямые ссылки на покупку деталей</li>
+              <li>Расчёт узкого места (Bottleneck) в %</li>
+              <li>Сохранение в PDF (ПДФ)</li>
             </ul>
-            <button class="cta" style="margin-top:0" onclick="openProModal('Детальный аудит сборки — 199 ₽')">Заказать аудит →</button>
+            <button class="cta" style="margin-top:0" onclick="openProOrder('Детальный аудит сборки — 199 ₽')">Заказать аудит →</button>
           </div>
 
           <div class="price-card">
@@ -799,33 +342,41 @@
             <h3>Персональный подбор</h3>
             <div class="price-tag">499 ₽ <small>разово</small></div>
             <ul class="feat-list">
-              <li>Сборка под ваш бюджет, игры и монитор</li>
-              <li>Запас под будущий апгрейд</li>
-              <li>Помощь с выбором корпуса и охлаждения</li>
-              <li>Консультация в Telegram</li>
+              <li>Сборка под бюджет, игры и монитор</li>
+              <li>Запас под апгрейд и выбор корпуса</li>
+              <li>Ссылки на магазины и мониторинг цен</li>
+              <li>Консультация в Telegram (Телеграм)</li>
             </ul>
-            <button class="btn-primary" style="width:100%" onclick="openProModal('Персональный подбор ПК под ключ — 499 ₽')">Оформить подбор →</button>
+            <button class="btn-primary" style="width:100%" onclick="openProOrder('Персональный подбор ПК под ключ — 499 ₽')">Оформить подбор →</button>
           </div>
+        </div>
+
+        <!-- REPORT SHOWCASE / GENERATOR -->
+        <div class="report-box" id="reportBox">
+          <div class="report-header">
+            <div>
+              <h3>Пример премиум-отчёта (Premium Report)</h3>
+              <div class="report-meta">Так выглядит отчёт, который получает клиент после оплаты</div>
+            </div>
+            <div class="no-print">
+              <button class="btn-secondary" onclick="window.print()">🖨 Сохранить в PDF (ПДФ)</button>
+            </div>
+          </div>
+
+          <div class="code-row no-print">
+            <label style="margin:0">Код доступа после оплаты:</label>
+            <input type="text" id="proCode" placeholder="Например: PRO" value="PRO" />
+            <button class="btn-primary" onclick="unlockReport()">Открыть полный отчёт</button>
+            <span style="font-size:12px;color:var(--muted)">Демо-код: PRO</span>
+          </div>
+
+          <div id="reportContent"></div>
         </div>
       </div>
     </section>
   </div>
 
-  <!-- MODAL -->
-  <div class="modal-backdrop" id="modalBackdrop">
-    <div class="modal">
-      <h3 id="modalTitle">Сборка готова!</h3>
-      <p id="modalDesc">Текст спецификации уже скопирован в буфер обмена. Нажмите «Открыть форму», вставьте его в поле комментария и оставьте контакт — заявка сразу придёт нам.</p>
-      <div class="copy-preview" id="modalPreview"></div>
-      <div class="modal-actions">
-        <button class="btn-secondary" id="copyAgainBtn">Скопировать ещё раз</button>
-        <a class="btn-primary" id="openFormLink" href="https://forms.yandex.ru/u/6b2eebf9b9e5cac9051f78fd" target="_blank" rel="noopener">Открыть форму →</a>
-      </div>
-    </div>
-  </div>
-
   <script>
-    // ---- DATA ----
     const cpus = [
       { name: "Intel Core i3-12100F", score: 80, tdp: 60, price: 6500, socket: "LGA1700" },
       { name: "AMD Ryzen 5 5600", score: 100, tdp: 65, price: 9500, socket: "AM4" },
@@ -835,7 +386,6 @@
       { name: "Intel Core i5-13600KF", score: 150, tdp: 125, price: 24000, socket: "LGA1700" },
       { name: "AMD Ryzen 7 7800X3D", score: 175, tdp: 120, price: 36000, socket: "AM5" }
     ];
-
     const gpus = [
       { name: "AMD RX 6600 8GB", tdp: 132, cpuNeed: 85, price: 19000, fps: { dota: 150, cs2: 175, wot: 130 } },
       { name: "NVIDIA RTX 3060 12GB", tdp: 170, cpuNeed: 95, price: 25000, fps: { dota: 160, cs2: 190, wot: 140 } },
@@ -846,21 +396,15 @@
       { name: "NVIDIA RTX 4070 Super 12GB", tdp: 220, cpuNeed: 115, price: 70000, fps: { dota: 270, cs2: 340, wot: 240 } },
       { name: "NVIDIA RTX 4080 Super 16GB", tdp: 320, cpuNeed: 135, price: 110000, fps: { dota: 330, cs2: 420, wot: 290 } }
     ];
-
     const gameNames = { dota: "Dota 2", cs2: "CS2", wot: "World of Tanks" };
     const FORM_URL = "https://forms.yandex.ru/u/6b2eebf9b9e5cac9051f78fd";
 
-    // ---- STATE ----
-    let budget = 60000;
-    let budgetGame = "dota";
-    let budgetRes = "1080";
-
-    let fpsGame = "dota";
-    let fpsRes = "1080";
-
-    // ---- HELPERS ----
-    const fmt = n => Math.round(n).toLocaleString("ru-RU") + " ₽";
     const $ = id => document.getElementById(id);
+    const fmt = n => Math.round(n).toLocaleString("ru-RU") + " ₽";
+
+    let budget = 60000, budgetGame = "dota", budgetRes = "1080";
+    let fpsGame = "dota", fpsRes = "1080";
+    let reportUnlocked = false;
 
     function calcCore(cpu, gpu, game, res) {
       const resFactor = res === "1440" ? 0.72 : 1.0;
@@ -870,120 +414,162 @@
       fps = Math.round(fps);
       const low = Math.round(fps * 0.67);
       const psu = Math.ceil((cpu.tdp + gpu.tdp + 100) / 50) * 50;
-      return { fps, low, psu, bottleneck };
+      const bottleneckPct = bottleneck ? Math.round((1 - cpu.score / gpu.cpuNeed) * 100) : 0;
+      return { fps, low, psu, bottleneck, bottleneckPct };
     }
 
-    // ---- TABS ----
     function switchTab(tabId) {
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
       document.querySelectorAll(".section").forEach(s => s.classList.toggle("active", s.id === tabId));
+      if (tabId === "pro") renderPremiumReport();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-    });
+    document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
 
-    // ---- MODAL ----
-    let lastCopiedText = "";
-    function showModal(title, text) {
-      lastCopiedText = text;
-      $("modalTitle").textContent = title;
-      $("modalPreview").textContent = text;
-      $("modalDesc").textContent = "Текст уже скопирован в буфер обмена. Нажмите «Открыть форму», вставьте его в поле «Что хочешь собрать» и оставьте контакт.";
-      $("openFormLink").href = FORM_URL;
-      $("modalBackdrop").classList.add("open");
-      copyText(text);
-    }
-    function copyText(text) {
-      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
-    }
-    $("copyAgainBtn").addEventListener("click", () => {
-      copyText(lastCopiedText);
-      $("copyAgainBtn").textContent = "Скопировано ✓";
-      setTimeout(() => $("copyAgainBtn").textContent = "Скопировать ещё раз", 1500);
-    });
-    $("modalBackdrop").addEventListener("click", e => {
-      if (e.target === $("modalBackdrop")) $("modalBackdrop").classList.remove("open");
-    });
-    function openProModal(serviceName) {
-      const text = `Заявка на премиум-услугу: ${serviceName}. Прошу связаться со мной.`;
-      showModal("Заявка на премиум-разбор", text);
+    function storeLinks(name) {
+      const q = encodeURIComponent(name);
+      return `
+        <div class="store-links">
+          <a class="store-link" target="_blank" rel="noopener" href="https://www.dns-shop.ru/search/?q=${q}">DNS</a>
+          <a class="store-link" target="_blank" rel="noopener" href="https://www.ozon.ru/search/?text=${q}">Ozon</a>
+          <a class="store-link" target="_blank" rel="noopener" href="https://www.citilink.ru/search/?text=${q}">Citilink</a>
+          <a class="store-link" target="_blank" rel="noopener" href="https://market.yandex.ru/search?text=${q}">Яндекс Маркет</a>
+        </div>`;
     }
 
-    // ---- SECTION 1: BUDGET ----
+    function openProOrder(serviceName) {
+      const text = `Заявка на премиум-разбор: ${serviceName}. Прошу прислать реквизиты для оплаты (СБП / ЮMoney).`;
+      navigator.clipboard?.writeText(text).catch(() => {});
+      window.open(FORM_URL, "_blank");
+    }
+
+    function unlockReport() {
+      const code = $("proCode").value.trim().toUpperCase();
+      if (code === "PRO" || code.length >= 3) {
+        reportUnlocked = true;
+        renderPremiumReport();
+        alert("Доступ открыт! Полный отчёт сформирован.");
+      } else {
+        alert("Введите код доступа (для демо: PRO)");
+      }
+    }
+
+    function renderPremiumReport() {
+      const gpu = gpus[3]; // RTX 4060
+      const cpu = cpus[1]; // Ryzen 5 5600
+      const res1080 = calcCore(cpu, gpu, "dota", "1080");
+      const cs1080 = calcCore(cpu, gpu, "cs2", "1080");
+      const wot1080 = calcCore(cpu, gpu, "wot", "1080");
+      const res1440 = calcCore(cpu, gpu, "cs2", "1440");
+      const psu = Math.max(res1080.psu, 600);
+      const mb = 7500, ram = 7200, ssd = 5500, psuPrice = 6200, caseP = 5200;
+      const total = cpu.price + gpu.price + mb + ram + ssd + psuPrice + caseP;
+
+      const parts = [
+        { cat: "Процессор (CPU)", name: cpu.name, price: cpu.price },
+        { cat: "Видеокарта (GPU)", name: gpu.name, price: gpu.price },
+        { cat: "Материнская плата", name: `Совместимая (${cpu.socket}, B550 / B760)`, price: mb },
+        { cat: "Оперативная память (RAM)", name: "16 ГБ (2×8 ГБ) DDR4 3200 МГц", price: ram },
+        { cat: "SSD (Накопитель)", name: "500 ГБ NVMe PCIe 3.0", price: ssd },
+        { cat: "Блок питания (PSU)", name: `600 Вт 80+ Bronze`, price: psuPrice },
+        { cat: "Корпус", name: "Mesh-корпус с 3–4 вентиляторами", price: caseP }
+      ];
+
+      const rows = parts.map(p => `
+        <tr>
+          <td><b>${p.cat}</b><br><span style="color:#cbd5e1">${p.name}</span>${storeLinks(p.name)}</td>
+          <td style="white-space:nowrap">${fmt(p.price)}</td>
+        </tr>
+      `).join("");
+
+      $("reportContent").innerHTML = `
+        <div class="report-grid">
+          <div class="report-card">
+            <h4>1. Паспорт сборки</h4>
+            <div style="font-size:14px;line-height:1.7">
+              <div>Процессор: <b>${cpu.name}</b></div>
+              <div>Видеокарта: <b>${gpu.name}</b></div>
+              <div>Сокет: <b>${cpu.socket}</b></div>
+              <div>Блок питания (PSU): <b>${psu} Вт</b> (запас ~25%)</div>
+              <div>Итого по сборке: <b>${fmt(total)}</b></div>
+            </div>
+          </div>
+          <div class="report-card">
+            <h4>2. Проверка совместимости</h4>
+            <div style="font-size:14px;line-height:1.8">
+              <div>✅ Сокет CPU и плата совместимы</div>
+              <div>✅ Питание с запасом (${psu} Вт)</div>
+              <div>✅ Двухканальная память (2 планки)</div>
+              <div>${res1080.bottleneck ? "⚠️ Есть узкое место по CPU" : "✅ Баланс CPU/GPU отличный"}</div>
+              <div>Узкое место (Bottleneck): <b>${res1080.bottleneckPct}%</b></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="report-card" style="margin-bottom:16px">
+          <h4>3. Матрица FPS (кадров в секунду)</h4>
+          <table class="fps-table">
+            <tr><th>Игра</th><th>1080p (High)</th><th>1440p (High)</th><th>1% Low (1080p)</th></tr>
+            <tr><td>Dota 2</td><td><b>≈ ${res1080.fps} FPS</b></td><td>≈ ${Math.round(res1080.fps*0.72)} FPS</td><td>~ ${res1080.low} FPS</td></tr>
+            <tr><td>CS2</td><td><b>≈ ${cs1080.fps} FPS</b></td><td>≈ ${res1440.fps} FPS</td><td>~ ${cs1080.low} FPS</td></tr>
+            <tr><td>World of Tanks</td><td><b>≈ ${wot1080.fps} FPS</b></td><td>≈ ${Math.round(wot1080.fps*0.72)} FPS</td><td>~ ${wot1080.low} FPS</td></tr>
+          </table>
+        </div>
+
+        <div class="report-card" style="margin-bottom:16px">
+          <h4>4. Комплектующие и ссылки на покупку</h4>
+          <table class="fps-table">
+            <tr><th>Компонент</th><th>Цена</th></tr>
+            ${rows}
+          </table>
+        </div>
+
+        <div class="report-card">
+          <h4>5. План апгрейда (Upgrade Roadmap)</h4>
+          <div style="font-size:14px;line-height:1.7;color:#cbd5e1">
+            <div>1. Через 6–12 месяцев: добавить второй SSD на 1 ТБ под игры.</div>
+            <div>2. Если переходите на 1440p (2K): апгрейд видеокарты до RTX 4070 / RX 7800 XT.</div>
+            <div>3. Если играете в киберспорт (CS2 / Valorant): апгрейд процессора на Ryzen 7 5700X3D / i5-13600KF.</div>
+            <div>4. Оперативную память лучше сразу брать 32 ГБ (2×16 ГБ), если позволяют +4 000 ₽.</div>
+          </div>
+        </div>
+      `;
+
+      if (!reportUnlocked) {
+        $("reportContent").classList.add("locked");
+      } else {
+        $("reportContent").classList.remove("locked");
+      }
+    }
+
+    // BUDGET
     const budgetRange = $("budgetRange");
-    budgetRange.addEventListener("input", () => {
-      budget = Number(budgetRange.value);
-      syncPresets();
-      renderBudget();
-    });
-
-    function syncPresets() {
-      document.querySelectorAll("#presets .preset-chip").forEach(chip => {
-        chip.classList.toggle("active", Number(chip.dataset.val) === budget);
-      });
-    }
-    document.querySelectorAll("#presets .preset-chip").forEach(chip => {
-      chip.addEventListener("click", () => {
-        budget = Number(chip.dataset.val);
-        budgetRange.value = budget;
-        syncPresets();
-        renderBudget();
-      });
-    });
-
-    document.querySelectorAll("#budgetGamePills .pill").forEach(pill => {
-      pill.addEventListener("click", () => {
-        document.querySelectorAll("#budgetGamePills .pill").forEach(p => p.classList.remove("active"));
-        pill.classList.add("active");
-        budgetGame = pill.dataset.game;
-        renderBudget();
-      });
-    });
-
-    document.querySelectorAll("#budgetResPills .pill").forEach(pill => {
-      pill.addEventListener("click", () => {
-        document.querySelectorAll("#budgetResPills .pill").forEach(p => p.classList.remove("active"));
-        pill.classList.add("active");
-        budgetRes = pill.dataset.res;
-        renderBudget();
-      });
-    });
+    budgetRange.addEventListener("input", () => { budget = Number(budgetRange.value); syncPresets(); renderBudget(); });
+    function syncPresets() { document.querySelectorAll("#presets .preset-chip").forEach(ch => ch.classList.toggle("active", Number(ch.dataset.val) === budget)); }
+    document.querySelectorAll("#presets .preset-chip").forEach(ch => ch.addEventListener("click", () => { budget = Number(ch.dataset.val); budgetRange.value = budget; syncPresets(); renderBudget(); }));
+    document.querySelectorAll("#budgetGamePills .pill").forEach(p => p.addEventListener("click", () => { document.querySelectorAll("#budgetGamePills .pill").forEach(x => x.classList.remove("active")); p.classList.add("active"); budgetGame = p.dataset.game; renderBudget(); }));
+    document.querySelectorAll("#budgetResPills .pill").forEach(p => p.addEventListener("click", () => { document.querySelectorAll("#budgetResPills .pill").forEach(x => x.classList.remove("active")); p.classList.add("active"); budgetRes = p.dataset.res; renderBudget(); }));
 
     function renderBudget() {
       $("budgetVal").textContent = fmt(budget);
-
       const ssdPrice = budget < 50000 ? 3500 : budget < 90000 ? 5500 : 9000;
       const ramPrice = budget < 70000 ? 4200 : budget < 120000 ? 7200 : 9800;
       const casePrice = budget < 60000 ? 3500 : budget < 110000 ? 5200 : 7500;
-      const reserve = 8000; // мать + запас
-
+      const reserve = 8000;
       const coreBudget = Math.max(budget - (ssdPrice + ramPrice + casePrice + reserve), 15000);
-      const gpuTarget = coreBudget * 0.58;
-      const cpuTarget = coreBudget * 0.42;
-
-      const gpu = [...gpus].reverse().find(g => g.price <= gpuTarget) || gpus[0];
-      const cpu = [...cpus].reverse().find(c => c.price <= cpuTarget) || cpus[0];
-
+      const gpu = [...gpus].reverse().find(g => g.price <= coreBudget * 0.58) || gpus[0];
+      const cpu = [...cpus].reverse().find(c => c.price <= coreBudget * 0.42) || cpus[0];
       const mbPrice = cpu.socket === "AM5" ? 12500 : cpu.socket === "LGA1700" ? 8500 : 7000;
       const psuPower = Math.ceil((cpu.tdp + gpu.tdp + 100) / 50) * 50;
       const psuPrice = psuPower <= 550 ? 4500 : psuPower <= 700 ? 6200 : 8800;
-
       const total = cpu.price + gpu.price + mbPrice + ramPrice + ssdPrice + psuPrice + casePrice;
       const res = calcCore(cpu, gpu, budgetGame, budgetRes);
 
-      // allocation bar
-      const totalCore = Math.max(total, 1);
-      $("barGpu").style.width = Math.min(70, Math.round(gpu.price / totalCore * 100)) + "%";
-      $("barCpu").style.width = Math.min(45, Math.round(cpu.price / totalCore * 100)) + "%";
-      $("barRest").style.width = "auto";
+      $("barGpu").style.width = Math.min(70, Math.round(gpu.price / total * 100)) + "%";
+      $("barCpu").style.width = Math.min(45, Math.round(cpu.price / total * 100)) + "%";
       $("barRest").style.flex = "1";
 
-      // status
-      $("budgetStatus").innerHTML = res.bottleneck
-        ? `<div class="status-badge status-warn">⚠️ Процессор может ограничивать видеокарту</div>`
-        : `<div class="status-badge status-ok">✓ Отличный баланс процессора и видеокарты</div>`;
-
+      $("budgetStatus").innerHTML = res.bottleneck ? `<div class="status-badge status-warn">⚠️ Процессор может ограничивать видеокарту</div>` : `<div class="status-badge status-ok">✓ Отличный баланс CPU и GPU</div>`;
       $("budgetFps").textContent = `≈ ${res.fps} FPS`;
       $("budgetLow").textContent = `~${res.low} FPS`;
       $("budgetPsu").textContent = `${res.psu} Вт`;
@@ -993,121 +579,52 @@
         { ico: "🧠", cat: "Процессор (CPU)", name: cpu.name, price: cpu.price },
         { ico: "🎮", cat: "Видеокарта (GPU)", name: gpu.name, price: gpu.price },
         { ico: "🔌", cat: "Материнская плата", name: `Совместимая (${cpu.socket})`, price: mbPrice },
-        { ico: "⚡", cat: "Оперативная память", name: budget < 70000 ? "16 ГБ DDR4/DDR5" : "32 ГБ DDR4/DDR5", price: ramPrice },
+        { ico: "⚡", cat: "Оперативная память", name: budget < 70000 ? "16 ГБ DDR4" : "32 ГБ DDR4/DDR5", price: ramPrice },
         { ico: "💾", cat: "SSD накопитель", name: budget < 90000 ? "500 ГБ NVMe" : "1 ТБ NVMe", price: ssdPrice },
         { ico: "🔋", cat: "Блок питания (PSU)", name: `Сертифицированный ${psuPower} Вт`, price: psuPrice },
         { ico: "📦", cat: "Корпус", name: "С продувом (Mesh)", price: casePrice }
       ];
-
-      $("budgetParts").innerHTML = parts.map(p => `
-        <div class="part-item">
-          <div class="part-left">
-            <div class="part-ico">${p.ico}</div>
-            <div>
-              <span class="part-cat">${p.cat}</span>
-              <div class="part-name">${p.name}</div>
-            </div>
-          </div>
-          <div class="part-price">${fmt(p.price)}</div>
-        </div>
-      `).join("");
+      $("budgetParts").innerHTML = parts.map(p => `<div class="part-item"><div class="part-left"><div class="part-ico">${p.ico}</div><div><span class="part-cat">${p.cat}</span><div class="part-name">${p.name}</div></div></div><div class="part-price">${fmt(p.price)}</div></div>`).join("");
 
       $("budgetContinue").onclick = () => {
-        const text = `=== Подбор ПК по бюджету (${fmt(budget)}) ===\n` +
-          `Игра: ${gameNames[budgetGame]} | Разрешение: ${budgetRes}p\n` +
-          `Процессор: ${cpu.name}\nВидеокарта: ${gpu.name}\n` +
-          `Материнская плата: ${cpu.socket} (~${fmt(mbPrice)})\n` +
-          `Память: ${budget < 70000 ? "16 ГБ" : "32 ГБ"} (~${fmt(ramPrice)})\n` +
-          `SSD: ~${fmt(ssdPrice)} | БП: ${psuPower} Вт (~${fmt(psuPrice)}) | Корпус: ~${fmt(casePrice)}\n` +
-          `ИТОГО: ${fmt(total)}\n` +
-          `Оценка FPS: ~${res.fps} (1% Low ~${res.low})\n` +
-          `Баланс CPU/GPU: ${res.bottleneck ? "есть узкое место" : "отличный"}`;
-        showModal("Сборка по бюджету готова!", text);
+        const text = `=== Подбор ПК (${fmt(budget)}) ===\nCPU: ${cpu.name}\nGPU: ${gpu.name}\nИгра: ${gameNames[budgetGame]} (${budgetRes}p)\nFPS: ~${res.fps} (1% Low ~${res.low})\nИтого: ${fmt(total)}`;
+        navigator.clipboard?.writeText(text).catch(() => {});
+        window.open(FORM_URL, "_blank");
       };
     }
 
-    // ---- SECTION 2: MANUAL FPS ----
-    const cpuSel = $("cpu");
-    const gpuSel = $("gpu");
+    // FPS
+    const cpuSel = $("cpu"), gpuSel = $("gpu");
     cpus.forEach((c, i) => cpuSel.add(new Option(c.name, i)));
     gpus.forEach((g, i) => gpuSel.add(new Option(g.name, i)));
-    cpuSel.value = 1;
-    gpuSel.value = 3;
-
-    document.querySelectorAll("#fpsGamePills .pill").forEach(pill => {
-      pill.addEventListener("click", () => {
-        document.querySelectorAll("#fpsGamePills .pill").forEach(p => p.classList.remove("active"));
-        pill.classList.add("active");
-        fpsGame = pill.dataset.game;
-        renderFPS();
-      });
-    });
-
-    document.querySelectorAll("#fpsResPills .pill").forEach(pill => {
-      pill.addEventListener("click", () => {
-        document.querySelectorAll("#fpsResPills .pill").forEach(p => p.classList.remove("active"));
-        pill.classList.add("active");
-        fpsRes = pill.dataset.res;
-        renderFPS();
-      });
-    });
-
+    cpuSel.value = 1; gpuSel.value = 3;
+    document.querySelectorAll("#fpsGamePills .pill").forEach(p => p.addEventListener("click", () => { document.querySelectorAll("#fpsGamePills .pill").forEach(x => x.classList.remove("active")); p.classList.add("active"); fpsGame = p.dataset.game; renderFPS(); }));
+    document.querySelectorAll("#fpsResPills .pill").forEach(p => p.addEventListener("click", () => { document.querySelectorAll("#fpsResPills .pill").forEach(x => x.classList.remove("active")); p.classList.add("active"); fpsRes = p.dataset.res; renderFPS(); }));
     [cpuSel, gpuSel].forEach(el => el.addEventListener("change", renderFPS));
-
-    $("file").addEventListener("change", e => {
-      const f = e.target.files[0];
-      if (!f) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        $("custom").value = (($("custom").value ? $("custom").value + "\n" : "") + "Загружен список: " + reader.result.slice(0, 350));
-      };
-      reader.readAsText(f);
-    });
+    $("file").addEventListener("change", e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { $("custom").value += "\nЗагружен список: " + r.result.slice(0, 300); }; r.readAsText(f); });
 
     function renderFPS() {
-      const cpu = cpus[Number(cpuSel.value)];
-      const gpu = gpus[Number(gpuSel.value)];
+      const cpu = cpus[Number(cpuSel.value)], gpu = gpus[Number(gpuSel.value)];
       const res = calcCore(cpu, gpu, fpsGame, fpsRes);
-
-      $("fpsStatus").innerHTML = res.bottleneck
-        ? `<div class="status-badge status-warn">⚠️ Узкое место: процессор слабее для этой видеокарты</div>`
-        : `<div class="status-badge status-ok">✓ Хорошая совместимость и баланс</div>`;
-
+      $("fpsStatus").innerHTML = res.bottleneck ? `<div class="status-badge status-warn">⚠️ Узкое место: процессор слабее видеокарты</div>` : `<div class="status-badge status-ok">✓ Хорошая совместимость</div>`;
       $("fpsValue").textContent = `≈ ${res.fps} FPS`;
       $("fpsLow").textContent = `~${res.low} FPS`;
       $("fpsPsu").textContent = `${res.psu} Вт`;
-
       $("fpsParts").innerHTML = `
-        <div class="part-item">
-          <div class="part-left"><div class="part-ico">🧠</div><div><span class="part-cat">Процессор</span><div class="part-name">${cpu.name}</div></div></div>
-          <div class="part-price">${fmt(cpu.price)}</div>
-        </div>
-        <div class="part-item">
-          <div class="part-left"><div class="part-ico">🎮</div><div><span class="part-cat">Видеокарта</span><div class="part-name">${gpu.name}</div></div></div>
-          <div class="part-price">${fmt(gpu.price)}</div>
-        </div>
-        <div class="part-item">
-          <div class="part-left"><div class="part-ico">🔋</div><div><span class="part-cat">Питание</span><div class="part-name">Рекомендуемый БП ${res.psu} Вт</div></div></div>
-          <div class="part-price">OK</div>
-        </div>
+        <div class="part-item"><div class="part-left"><div class="part-ico">🧠</div><div><span class="part-cat">Процессор</span><div class="part-name">${cpu.name}</div></div></div><div class="part-price">${fmt(cpu.price)}</div></div>
+        <div class="part-item"><div class="part-left"><div class="part-ico">🎮</div><div><span class="part-cat">Видеокарта</span><div class="part-name">${gpu.name}</div></div></div><div class="part-price">${fmt(gpu.price)}</div></div>
+        <div class="part-item"><div class="part-left"><div class="part-ico">🔋</div><div><span class="part-cat">Питание</span><div class="part-name">Блок питания ${res.psu} Вт</div></div></div><div class="part-price">OK</div></div>
       `;
-
       $("fpsContinue").onclick = () => {
-        const note = $("custom").value.trim() || "нет";
-        const text = `=== Проверка FPS ===\n` +
-          `Процессор: ${cpu.name}\nВидеокарта: ${gpu.name}\n` +
-          `Игра: ${gameNames[fpsGame]} | Разрешение: ${fpsRes}p\n` +
-          `Оценка: ~${res.fps} FPS (1% Low ~${res.low})\n` +
-          `Рекомендуемый БП: ${res.psu} Вт\n` +
-          `Баланс: ${res.bottleneck ? "процессор ограничивает" : "хороший"}\n` +
-          `Комментарий: ${note}`;
-        showModal("Проверка готова!", text);
+        const text = `=== Проверка FPS ===\nCPU: ${cpu.name}\nGPU: ${gpu.name}\nИгра: ${gameNames[fpsGame]} (${fpsRes}p)\nFPS: ~${res.fps} (1% Low ~${res.low})\nБП: ${res.psu} Вт`;
+        navigator.clipboard?.writeText(text).catch(() => {});
+        window.open(FORM_URL, "_blank");
       };
     }
 
-    // Init
     renderBudget();
     renderFPS();
+    renderPremiumReport();
   </script>
 </body>
 </html>
