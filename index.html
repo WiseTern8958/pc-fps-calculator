@@ -44,6 +44,7 @@
       border: 1px solid #263247;
       border-radius: 14px;
       padding: 18px;
+      min-height: 110px;
     }
     .fps { font-size: 32px; font-weight: 700; color: #4ade80; margin: 6px 0; }
     .warn { color: #fbbf24; font-size: 14px; margin-top: 8px; }
@@ -120,18 +121,20 @@
 
       <div class="result" id="result"></div>
 
-      <a class="cta" id="sendBtn" href="https://forms.yandex.ru/u/6b2eebf9b9e5cac9051f78fd" target="_blank" rel="noopener">Отправить сборку на ранний доступ →</a>
+      <a class="cta" id="sendBtn" href="https://forms.yandex.ru/u/6b2eebf9b9e5cac9051f78fd" target="_blank" rel="noopener">
+        Отправить сборку на ранний доступ →
+      </a>
       <p class="note">Нажимая кнопку, вы копируете текст сборки и переходите к форме. Вставьте сборку в поле «Что хочешь собрать» и оставьте контакт — мы получим уведомление.</p>
     </div>
   </div>
 
   <script>
     const cpus = [
-      { name: "Intel i3-12100F", score: 80, tdp: 60, socket: "LGA1700" },
-      { name: "AMD Ryzen 5 5600", score: 100, tdp: 65, socket: "AM4" },
-      { name: "Intel i5-12400F", score: 105, tdp: 65, socket: "LGA1700" },
-      { name: "AMD Ryzen 7 5700X", score: 115, tdp: 65, socket: "AM4" },
-      { name: "AMD Ryzen 5 7500F", score: 120, tdp: 65, socket: "AM5" }
+      { name: "Intel i3-12100F", score: 80, tdp: 60 },
+      { name: "AMD Ryzen 5 5600", score: 100, tdp: 65 },
+      { name: "Intel i5-12400F", score: 105, tdp: 65 },
+      { name: "AMD Ryzen 7 5700X", score: 115, tdp: 65 },
+      { name: "AMD Ryzen 5 7500F", score: 120, tdp: 65 }
     ];
 
     const gpus = [
@@ -154,8 +157,8 @@
     gpus.forEach((g, i) => gpuSel.add(new Option(g.name, i)));
 
     function calc() {
-      const cpu = cpus[cpuSel.value];
-      const gpu = gpus[gpuSel.value];
+      const cpu = cpus[Number(cpuSel.value)];
+      const gpu = gpus[Number(gpuSel.value)];
       const game = gameSel.value;
       const resFactor = resSel.value === "1440" ? 0.72 : 1.0;
 
@@ -193,16 +196,11 @@
       reader.readAsText(f);
     });
 
-    document.getElementById("sendBtn").addEventListener("click", (e) => {
-  const text = calc();
-  navigator.clipboard?.writeText(text).catch(() => {});
-});
-        await navigator.clipboard.writeText(text);
-        alert("Текст сборки скопирован! Сейчас откроется форма — вставьте его в поле комментария.");
-      } catch (err) {
-        alert("Скопируйте вручную текст сборки:\n\n" + text);
+    document.getElementById("sendBtn").addEventListener("click", () => {
+      const text = calc();
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).catch(() => {});
       }
-      window.open("https://forms.yandex.ru/u/6b2eebf9b9e5cac9051f78fd", "_blank");
     });
 
     calc();
