@@ -193,9 +193,10 @@
       reader.readAsText(f);
     });
 
-    document.getElementById("sendBtn").addEventListener("click", async () => {
-      const text = calc();
-      try {
+    document.getElementById("sendBtn").addEventListener("click", (e) => {
+  const text = calc();
+  navigator.clipboard?.writeText(text).catch(() => {});
+});
         await navigator.clipboard.writeText(text);
         alert("Текст сборки скопирован! Сейчас откроется форма — вставьте его в поле комментария.");
       } catch (err) {
